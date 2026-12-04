@@ -3,16 +3,18 @@ const Room = require('../models/Room');
 const roomController = {
     createroom: async (req, res) => {
         try {
-            const { roomnumber, roomtype, price, capacity, description, location,isavailable } = req.body;
+            const { roomnumber, roomtype, price, capacity, description, location, isavailable } = req.body;
             const existingRoom = await Room.findOne({ roomnumber: req.body.roomnumber });
             if (existingRoom) {
                 return res.status(400).json({ message: "Room already exists" });
             }
-            const newRoom = new Room({ roomnumber, roomtype, price, capacity, description, location,isavailable });
+            const newRoom = new Room({ roomnumber, roomtype, price, capacity, description, location, isavailable });
             await newRoom.save();
             res.status(201).json({ message: "Room created successfully" });
         } catch (error) {
             res.status(500).json({ error: error.message });
+            console.log(error);
+
         }
     },
     getallrooms: async (req, res) => {
